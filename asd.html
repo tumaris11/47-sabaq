@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Yakuniy Loyiha</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f1f2f6;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            width: 320px;
+            height: 400px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .item-box {
+            width: 100%;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Dumaloq tugma stili */
+        .circle {
+            width: 90px;
+            height: 90px;
+            background: #4834d4;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .circle:hover { transform: scale(1.1); background: #686de0; }
+
+        /* Input va OK tugmasi (To'rtburchak) */
+        .input-wrapper {
+            display: none;
+            width: 100%;
+            border: 2px solid #4834d4;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .send-btn {
+            background: #2ed573;
+            color: white;
+            border: none;
+            padding: 0 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .send-btn:hover { background: #7bed9f; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1-Blok: Faqat "Hello" qabul qiladi -->
+    <div class="item-box" id="box1">
+        <button class="circle" id="btn1" onclick="showInput(1)">Button</button>
+        
+        <div class="input-wrapper" id="inputWrap1">
+            <!-- "yozing..." so'zi kiritildi -->
+            <input type="text" id="text1" placeholder="yozing...">
+            <button class="send-btn" onclick="validate(1, 'Hello')">OK</button>
+        </div>
+    </div>
+
+    <!-- 2-Blok: Faqat "World" qabul qiladi -->
+    <div class="item-box" id="box2">
+        <button class="circle" id="btn2" onclick="showInput(2)">Button</button>
+        
+        <div class="input-wrapper" id="inputWrap2">
+            <!-- "yozing..." so'zi kiritildi -->
+            <input type="text" id="text2" placeholder="yozing...">
+            <button class="send-btn" onclick="validate(2, 'World')">OK</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Bosilganda tugmani yashirib, inputni chiqarish
+    function showInput(id) {
+        document.getElementById('btn' + id).style.display = 'none';
+        document.getElementById('inputWrap' + id).style.display = 'flex';
+        // Avtomatik fokus qilish
+        document.getElementById('text' + id).focus();
+    }
+
+    // So'zni tekshirish va blokni butunlay yo'qotish
+    function validate(id, secretWord) {
+        const inputElement = document.getElementById('text' + id);
+        const userValue = inputElement.value.trim();
+
+        if (userValue.toLowerCase() === secretWord.toLowerCase()) {
+            // To'g'ri bo'lsa, hamma narsa o'chib ketadi
+            document.getElementById('box' + id).innerHTML = "";
+        } else {
+            // Noto'g'ri bo'lsa, ogohlantirish beradi
+            alert("Xato! Bu blok uchun '" + secretWord + "' so'zini yozishingiz kerak.");
+            inputElement.value = ""; // Maydonni tozalash
+        }
+    }
+</script>
+
+</body>
+</html>
